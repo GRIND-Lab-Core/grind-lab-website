@@ -246,103 +246,82 @@
     observer?.observe(canvas);
   });
 
-  const workflow = document.querySelector('[data-workflow]');
-  if (workflow) {
-    const buttons = Array.from(workflow.querySelectorAll('[data-step]'));
-    const copy = Array.from(workflow.querySelectorAll('[data-step-copy]'));
-    const play = workflow.querySelector('[data-play-workflow]');
-    let timer;
-    function setStep(index) {
-      workflow.dataset.active = index;
-      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      copy.forEach((paragraph, i) => { paragraph.hidden = i !== index; });
-    }
-    function stop() {
-      clearInterval(timer);
-      timer = undefined;
-      play.setAttribute('aria-pressed', 'false');
-      play.textContent = '▶ Play walkthrough';
-    }
-    buttons.forEach((button, index) => {
-      button.disabled = false;
-      button.addEventListener('click', () => {
-        stop();
-        setStep(index);
-      });
+  const film = document.querySelector('#film video');
+  const playFilm = () => film.play().catch(() => film.focus());
+  document.querySelector('[data-watch]').addEventListener('click', playFilm);
+  document.querySelectorAll('[data-seek]').forEach(button => {
+    button.addEventListener('click', () => {
+      film.currentTime = Number(button.dataset.seek);
+      playFilm();
+      if (matchMedia('(max-width: 770px)').matches) film.scrollIntoView({ block: 'center' });
     });
-    play.hidden = false;
-    play.addEventListener('click', () => {
-      if (timer) {
-        stop();
-        return;
+  });
+  document.querySelector('#copy-cite').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    const cite = document.querySelector('#bibtex');
+    try {
+      await navigator.clipboard.writeText(cite.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(cite);
+      button.textContent = 'Selected for copying';
+    }
+    setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2200);
+  });
+  const links = Array.from(document.querySelectorAll('.gp-jump a'));
+  let lastActive;
+  function highlightSection() {
+    const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < 175).pop();
+    if (lastActive === active) return;
+    lastActive = active;
+    if (active) {
+      const nav = active.parentElement;
+      const rect = active.getBoundingClientRect();
+      const bar = nav.getBoundingClientRect();
+      if (rect.right > bar.right || rect.left < bar.left) {
+        nav.scrollLeft += (rect.left+rect.right-bar.left-bar.right)/2;
       }
-      let index = 0;
-      setStep(index);
-      play.setAttribute('aria-pressed', 'true');
-      play.textContent = 'Ⅱ Pause walkthrough';
-      timer = setInterval(() => {
-        index++;
-        if (index < buttons.length) setStep(index);
-        else stop();
-      }, 2400);
-    });
-    setStep(0);
-  }
-
-  // Manuscript Table 4. Rows are naïve, simple, and complex prompts.
-  // Each row contains the linear and MLP scores for gravity, LISA, containment, and topology, in that order.
-  const scores = [
-    [
-      [.601, .697, .135, .153, .688, .630, .706, .548],
-      [.642, .734, .128, .127, .694, .648, .698, .526],
-      [.714, .756, .356, .493, .625, .614, .663, .535]
-    ],
-    [
-      [.557, .637, .133, .168, .532, .534, .337, .320],
-      [.742, .782, .186, .202, .553, .553, .343, .264],
-      [.803, .824, .200, .381, .792, .799, .427, .351]
-    ],
-    [
-      [.600, .666, .146, .188, .534, .537, .379, .315],
-      [.766, .805, .230, .302, .564, .568, .374, .325],
-      [.808, .834, .237, .434, .872, .881, .477, .446]
-    ],
-    [
-      [.595, .662, .135, .183, .531, .532, .392, .345],
-      [.777, .814, .214, .283, .563, .562, .403, .355],
-      [.805, .843, .256, .407, .842, .845, .487, .442]
-    ]
-  ];
-  const promptNotes = [
-    'Naïve prompts supply place names or geometry strings alone.',
-    'Simple prompts add one sentence naming the task.',
-    'Complex prompts add structured instructions and, for gravity and local Moran’s I, some numeric inputs.'
-  ];
-
-  const chart = document.querySelector('[data-chart]');
-  if (chart) {
-    const form = chart.querySelector('form');
-    const bars = Array.from(chart.querySelectorAll('.gp-bars li'));
-    const metric = chart.querySelector('[data-metric]');
-    const note = chart.querySelector('[data-chart-note]');
-    const status = chart.querySelector('[data-chart-status]');
-    function updateChart() {
-      const concept = Number(form.elements.concept.value);
-      const prompt = Number(form.elements.prompt.value);
-      const probe = Number(form.elements.probe.value);
-      const unit = concept < 2 ? 'Test R²' : 'Balanced accuracy';
-      metric.textContent = `${unit} · peak layer`;
-      note.textContent = promptNotes[prompt];
-      const entries = bars.map((bar, index) => {
-        const value = scores[index][prompt][concept * 2 + probe];
-        bar.style.setProperty('--gp-score', value);
-        bar.querySelector('strong').textContent = value.toFixed(3);
-        return `${bar.querySelector('span').textContent} ${value.toFixed(3)}`;
-      });
-      status.textContent = `${unit} at the peak layer. ${entries.join('. ')}.`;
     }
-    form.addEventListener('submit', event => event.preventDefault());
-    form.addEventListener('change', updateChart);
-    form.hidden = false;
+    for (const a of links) {
+      if (a === active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
   }
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  highlightSection();
+})();
+
+(() => {
+  const viewer = document.querySelector('#printed');
+  if (!viewer.showModal) return;
+  const image = document.querySelector('#printed-image');
+  const zoom = document.querySelector('#printed-zoom');
+  const titles = ['GeoProbe framework', 'PCA and test R²', 'Gravity index', 'Local Moran’s I',
+    'Hierarchical containment', 'Topological relations', 'Average performance by prompt'];
+  for (const link of document.querySelectorAll('.gp-caption a')) {
+    link.addEventListener('click', e => {
+      const index = [7,14,15,16,18,19,20].indexOf(Number(link.hash.split('=')[1]));
+      if (index < 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const title = `Figure ${index+1} · ${titles[index]}`;
+      document.querySelector('#printed-title').textContent = title;
+      image.alt = title + ' as printed in the manuscript';
+      image.src = `assets/research/geoprobe/figures/figure-${index+1}.jpg`;
+      document.querySelector('#printed-pdf').href = link.href;
+      viewer.classList.remove('enlarged');
+      zoom.textContent = 'Enlarge';
+      viewer.showModal();
+      image.parentElement.scrollTo(0,0);
+    });
+  }
+  zoom.onclick = () => {
+    zoom.textContent = viewer.classList.toggle('enlarged') ? 'Fit to window' : 'Enlarge';
+  };
+  image.onclick = () => zoom.click();
+  document.querySelector('#printed-close').onclick = () => viewer.close();
+  viewer.onclick = e => {
+    if (e.target !== viewer) return;
+    const r = viewer.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+  };
 })();

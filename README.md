@@ -77,6 +77,18 @@ The homepage cycles through Observe, Model, Understand, and Act in ten seconds. 
 
 Edit `data/publications.json` and run `python3 scripts/build_publications.py` from the lab repository root. The script rebuilds the CV category totals and the searchable catalog. When the personal site is checked out alongside the lab, the same command refreshes its Publication tab, including the styles, filters, and dated Google Scholar figures. Records marked `"additional": true` appear under Additional works. Update the dated Google Scholar figures in `publications.html` when a new snapshot is available.
 
+## GeoProbe figures and film
+
+The page loads two precomputed JSON files. To rebuild them, download the [GeoProbe archive](https://doi.org/10.6084/m9.figshare.33040790) and [Census county polygons](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip) outside the repository. With Poppler, NumPy, pyshp, pyproj and Shapely 2.1 or later installed, run the following from the lab repository root.
+
+```sh
+python3 scripts/build_geoprobe.py /path/to/GeoProbe_IJGIS_Code_Data.zip /path/to/cb_2024_us_county_500k.zip
+```
+
+- `scores.json` uses the model order in Table 2, the printed values from Table 4, all four Figure 2 CSVs, the linear curves from `figures_table/probe_linear`, and the MLP results from `experiment_result/probe_MLP.zip`. Some archived curve maxima differ from the printed scores. The Qwen2-72B linear containment curve under complex prompting is null because its file duplicates Qwen2-7B and the experiment ZIP has no matching measurement. Figure 7 uses the available models at 101 equally spaced depths with linear interpolation and sample standard deviation.
+- `counties.json` contains generalized contiguous U.S. boundaries and the 36 map series from `figures_table/arcgis_data`. The join uses full-resolution Census cartographic polygons before display simplification. For Figure 5b, the script checks the correct-prediction indicator against the labels and predictions.
+- The seven JPEGs in `assets/research/geoprobe/figures/` are the embedded originals from PDF pages 7, 14, 15, 16, 18, 19 and 20. The narrated MP4 has a WebVTT caption track and HTML transcript. Use an HTTP server with byte-range support when testing video chapter seeking locally.
+
 ## Updating resources
 
 Add resource rows to `resources.html` with an ISO date in `<time datetime="YYYY-MM-DD">`. Dated entries appear newest first, followed by undated placeholders.

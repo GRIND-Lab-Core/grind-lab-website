@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore how 20 language models represent four geographic concepts across layers and prompts. Watch the GeoProbe film, compare results, and download the paper.">
-  <title>GeoProbe — GRIND Lab</title>
+  <meta name="description" content="Explore all seven GeoProbe figures. Compare layer scores for 20 models, inspect county maps, watch the narrated film and download the paper.">
+  <title>GeoProbe · Layer-wise probing of core geospatial concepts in large language models</title>
   <meta name="theme-color" content="#faf8f2">
   <link rel="icon" type="image/png" href="assets/images/logo/grind-icon.png">
   <link rel="stylesheet" href="assets/fonts/fontawesome/icons.css">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="preload" href="assets/research/geoprobe/scores.json" as="fetch" crossorigin>
   <link rel="canonical" href="https://bingzhou.site/geoprobe.html">
   <meta property="og:title" content="GeoProbe — Geography inside the model">
   <meta property="og:description" content="An interactive GRIND Lab project on layer-wise probing of geographic concepts in large language models.">
   <meta property="og:image" content="https://bingzhou.site/assets/research/geoprobe/geoprobe-film-poster.webp">
-  <link rel="stylesheet" href="assets/css/geoprobe.css">
+  <link rel="stylesheet" href="assets/css/geoprobe.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -54,61 +55,258 @@
     <header class="gp-hero">
       <img class="gp-hero-art" src="assets/research/geoprobe/layered-atlas.webp" width="1672" height="941" fetchpriority="high" alt="">
       <div class="gp-frame gp-hero-inner">
-        <a class="gp-back" href="research.html#spatial-data-science"><span aria-hidden="true">←</span> Lab research</a>
-        <div class="gp-hero-content">
-          <p class="gp-kicker">GRIND Lab Research</p>
-          <h1>GeoProbe</h1>
-          <p class="gp-paper-title">Layer-wise probing of core geospatial concepts in large language models</p>
-          <p class="gp-hero-summary">Where inside a language model can we recover information about distance, neighborhoods, place membership, and geometry?</p>
-          <div class="gp-actions">
-            <a class="gp-button gp-button-primary" href="#film">Watch the 1-minute film <span aria-hidden="true">▶</span></a>
-            <a class="gp-button gp-button-outline" href="assets/research/geoprobe/geoprobe-paper.pdf" download>Download paper <span aria-hidden="true">↓</span></a>
-          </div>
+        <p class="gp-kicker"><a href="https://doi.org/10.1080/13658816.2026.2756583">IJGIS · 2026</a> &nbsp; / &nbsp; GRIND Lab</p>
+        <h1>GeoProbe</h1>
+        <p class="gp-paper-title">Layer-wise probing of core geospatial concepts in large language models</p>
+        <p class="gp-authors">Bing Zhou<sup>1</sup>, Junbo Wang<sup>1</sup>, Yifan Yang<sup>2</sup>, Lei Zou<sup>2</sup>, Yuhao Kang<sup>3</sup>, Xiao Huang<sup>4</sup></p>
+        <p class="gp-aff"><sup>1</sup> University of Tennessee, Knoxville &nbsp; <sup>2</sup> Texas A&amp;M University<br><sup>3</sup> University of Texas at Austin &nbsp; <sup>4</sup> Emory University</p>
+        <div class="gp-actions">
+          <a class="gp-button gp-button-primary" href="#results">Explore figures <span aria-hidden="true">↓</span></a>
+          <a class="gp-button gp-button-outline" href="assets/research/geoprobe/geoprobe-paper.pdf" download>Paper PDF <span aria-hidden="true">↓</span></a>
+          <a class="gp-button gp-button-outline" href="https://doi.org/10.6084/m9.figshare.33040790">Code &amp; data <span aria-hidden="true">↗</span></a>
+          <a class="gp-button gp-button-outline" href="#film" data-watch><span aria-hidden="true">▶</span> Film · 1 min</a>
+          <a class="gp-button gp-button-outline" href="#paper">BibTeX</a>
         </div>
-        <dl class="gp-stats">
-          <div><dt>Open-weight models</dt><dd>20</dd></div>
-          <div><dt>Geospatial concepts</dt><dd>4</dd></div>
-          <div><dt>Prompt levels</dt><dd>3</dd></div>
-        </dl>
       </div>
     </header>
-
     <nav class="gp-jump" aria-label="On this project page">
       <div class="gp-frame">
-        <a href="#film">Film</a>
-        <a href="#concepts">Concepts</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#paper">Paper &amp; code</a>
+        <a href="#method">Framework</a><a href="#results">Layer explorer</a><a href="#maps">County maps</a>
+        <a href="#averages">Prompts</a><a href="#pca">PCA</a><a href="#scores">Table 4</a>
+        <a href="#film">Film</a><a href="#concepts">Concepts</a><a href="#paper">Cite</a>
       </div>
     </nav>
+    <noscript><p class="gp-frame">For interactive figures, enable JavaScript. All seven figures are available in the <a href="assets/research/geoprobe/geoprobe-paper.pdf">paper</a>.</p></noscript>
+    <p id="data-error" class="gp-frame" role="alert" hidden></p>
+    <section class="gp-section gp-frame" id="method" aria-labelledby="method-title">
+      <div class="gp-heading">
+        <p class="gp-kicker">Figure 1 &nbsp; / &nbsp; GeoProbe framework</p>
+        <h2 id="method-title">Where does geography appear in a language model?</h2>
+        <p>We tested four geographic concepts across 20 frozen models. We trained a small predictor, called a probe, on each layer. Its score tells us what we can recover before the model generates a word.</p>
+      </div>
+      <div class="gp-workflow" data-workflow>
+        <div class="flow-grid">
+          <div class="flow-part flow-prep">
+            <h3>Data preparation</h3>
+            <label>Geospatial task<select data-bind="task" aria-label="Framework task"></select></label>
+            <div id="flow-example"></div>
+            <div class="choice" data-bind="prompt" role="group" aria-label="Framework prompt"></div>
+          </div>
+          <div class="flow-part flow-embed">
+            <h3>Embedding extraction</h3>
+            <label>Frozen model<select data-bind="model" aria-label="Framework model"></select></label>
+            <div id="flow-stack"></div>
+            <p id="flow-vector"></p>
+          </div>
+          <div class="flow-part flow-probe">
+            <h3>Probe tasks</h3>
+            <div id="flow-nets" role="group" aria-label="Choose a probe"></div>
+            <p id="flow-target"></p>
+          </div>
+          <div class="flow-part flow-out">
+            <h3>Interpretation</h3>
+            <div id="flow-score"></div>
+            <a id="flow-map" href="#maps" hidden><canvas width="164" height="103" aria-hidden="true"></canvas><span>County maps</span></a>
+            <div id="flow-plot"></div>
+            <a href="#results">Compare the three prompts ↓</a>
+          </div>
+        </div>
+        <div class="gp-scrub">
+          <button class="gp-action" type="button" data-sweep aria-pressed="false">▶ Play layers</button>
+          <label for="flow-layer" data-layer-label>Layer</label>
+          <input id="flow-layer" data-layer type="range" min="0" max="80" aria-label="Inspect a model layer">
+          <span data-depth></span>
+        </div>
+        <details class="gp-prompt">
+          <summary>See the example prompt</summary>
+          <pre id="example-prompt"></pre>
+          <p>Illustrative inputs follow the supplementary prompt templates. Scores summarize the full test set for this task.</p>
+        </details>
+      </div>
+      <div class="gp-caption"><p>Only the probe learns during training. A high score means a layer carries information about the target. Whether the model uses that information to generate an answer remains an open question.</p>
+        <a href="assets/research/geoprobe/geoprobe-paper.pdf#page=7" target="_blank" rel="noopener">View printed Fig. 1</a></div>
+      <div class="gp-findings" aria-label="Explore three findings">
+        <a href="geoprobe.html?task=1&amp;model=9&amp;compare=none&amp;layer=34&amp;prompt=2#results" data-finding="0"><strong>Local Moran’s I ↗</strong>Compare layer 34 with the final layer of Llama-3-70B to see how the signal fades.</a>
+        <a href="geoprobe.html?task=2&amp;model=9&amp;compare=0&amp;layer=47&amp;prompt=2#results" data-finding="1"><strong>Containment ↗</strong>Watch Llama-3-70B overtake BERT when the prompt specifies how to handle ambiguity.</a>
+        <a href="geoprobe.html?task=3&amp;model=0&amp;compare=9&amp;layer=20&amp;prompt=0#results" data-finding="2"><strong>Topology ↗</strong>Compare BERT with a 70-billion-parameter model on the same geometry pairs.</a>
+      </div>
+    </section>
+
+    <section class="gp-section gp-tint" id="results" aria-labelledby="results-title">
+      <div class="gp-frame">
+        <div class="gp-heading">
+          <p class="gp-kicker">Figures 3–6 &nbsp; / &nbsp; Layer explorer</p>
+          <h2 id="results-title">Follow the signal through the layers</h2>
+          <p>Choose a model, then move across the charts or drag the slider to compare all three prompts layer by layer.</p>
+        </div>
+        <div class="gp-panel">
+          <div class="task-nav" data-bind="task" role="group" aria-label="Select a figure"></div>
+          <div class="gp-controls">
+            <label>Focus model<select data-bind="model" aria-label="Focus model" id="focus-model"></select></label>
+            <label>Compare with<select id="compare-model"></select></label>
+            <label>Probe<select data-bind="probe" id="probe-type"></select></label>
+            <label>Horizontal axis<select id="layer-axis"><option value="depth">Normalized depth</option><option value="layer">Layer number</option></select></label>
+          </div>
+          <div class="gp-panel-head">
+            <h3 id="curve-title"></h3>
+            <div class="gp-tools"><button id="share-view" type="button">Copy view link</button><button id="download-data" type="button">Export CSV ↓</button></div>
+          </div>
+          <div id="curves" class="gp-plots"></div>
+          <div id="curve-legend" class="gp-key" role="group" aria-label="Highlight a model"></div>
+          <p class="gp-warning" id="missing" hidden></p>
+          <div class="gp-scrub">
+            <button class="gp-action" type="button" data-sweep aria-pressed="false">▶ Play layers</button>
+            <label for="chart-layer" data-layer-label>Layer</label>
+            <input id="chart-layer" data-layer type="range" min="0" max="80" aria-label="Layer number on the plots">
+            <button class="gp-action" type="button" id="best-layer">Jump to peak</button>
+          </div>
+          <div class="gp-readout"><div class="choice" data-bind="prompt" role="group" aria-label="Prompt for the layer readout"></div><p id="layer-out" aria-live="polite"></p></div>
+        </div>
+        <div class="gp-caption"><p id="curve-story"></p><a id="curve-ref" target="_blank" rel="noopener" href="assets/research/geoprobe/geoprobe-paper.pdf#page=15">View printed Fig. 3</a></div>
+        <details class="gp-note"><summary>How to read these curves</summary>
+          <p>Layer 0 is the embedding output. Normalized depth is the layer number divided by the model’s total layers. The vertical scale shows test R² for regression and balanced accuracy for classification. Higher scores indicate better recovery. In the normalized view, comparison models use the nearest measured layer.</p>
+          <p>Linear curves use the <a href="https://doi.org/10.6084/m9.figshare.33040790">Figshare figure files</a>. MLP curves extend the comparison using the experiment files. The seven default models follow the paper. <a href="#scores">Table 4</a> preserves its printed scores separately because those numbers can differ from the maxima of the archived curves.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="gp-section gp-frame" id="maps" aria-labelledby="maps-title">
+      <div class="gp-heading">
+        <p class="gp-kicker">Figures 3b, 4b &amp; 5b &nbsp; / &nbsp; Spatial patterns</p>
+        <h2 id="maps-title">How do results vary across counties?</h2>
+        <p>Select a map to enlarge it. Point to a county or search by name to compare the same place across models and prompts.</p>
+      </div>
+      <div class="gp-panel gp-maps-panel">
+        <div class="task-nav" id="map-tasks" role="group" aria-label="Map figure"></div>
+        <div class="map-grid">
+          <div>
+            <div class="gp-panel-head"><h3 id="map-title">Loading county maps…</h3><button id="reset-map" type="button" class="gp-action">Reset</button></div>
+            <div id="map-large"></div>
+            <div id="map-scale"></div>
+            <div class="gp-county"><label>County<input type="search" id="county-search" autocomplete="off" placeholder="Find a county" list="county-list"></label><datalist id="county-list"></datalist><output for="county-search" id="county-value"></output></div>
+          </div>
+          <div class="map-compare">
+            <p class="gp-label">Maps by model and prompt</p>
+            <div id="map-matrix"></div>
+            <p id="map-status"></p>
+          </div>
+        </div>
+      </div>
+      <div class="gp-caption"><p id="map-story"></p><a id="map-ref" target="_blank" rel="noopener" href="assets/research/geoprobe/geoprobe-paper.pdf#page=15">View printed Fig. 3</a></div>
+      <details class="gp-note"><summary>How the maps were rebuilt</summary>
+        <p>The archived map inputs cover four base models and three prompts. They are independent of the layer slider. Gravity uses the supplied county means. For local Moran’s I and containment, we joined all geocoded records in the map files to <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">2024 U.S. Census county boundaries</a> in the contiguous United States and averaged within each county. These map files include training and test records.</p>
+        <p>Figure 5b is captioned as balanced accuracy. Its source map field is a correct-prediction indicator, so this reconstruction labels the county mean as the fraction correct. The layer plots use balanced accuracy. Colors saturate at the printed scale limits. The readout gives the underlying value.</p>
+      </details>
+    </section>
+    <section class="gp-section gp-tint" id="averages" aria-labelledby="averages-title">
+      <div class="gp-frame">
+        <div class="gp-heading">
+          <p class="gp-kicker">Figure 7 &nbsp; / &nbsp; Prompt effects</p>
+          <h2 id="averages-title">What does extra context change?</h2>
+          <p>A short instruction helps with gravity. For containment, the larger gain comes when the prompt specifies how to handle ambiguous place names.</p>
+        </div>
+        <div class="gp-panel">
+          <div class="gp-controls gp-mean-controls">
+            <label>Model group<select id="mean-group"><option value="">All 20 models</option><option value="Llama">Llama family</option><option value="Qwen">Qwen family</option><option value="BERT">BERT-large-cased</option><option value="focus">Focus model</option></select></label>
+            <label>Probe<select id="mean-probe" aria-label="Probe for prompt averages"><option>Linear</option><option>MLP</option></select></label>
+            <label class="gp-check"><input type="checkbox" id="bands" checked> Show ±1 standard deviation</label>
+          </div>
+          <div id="mean-plots" class="gp-plots"></div>
+          <div class="gp-scrub">
+            <label for="mean-depth">Depth <output id="depth-value" for="mean-depth">50%</output></label>
+            <input type="range" id="mean-depth" value="50" min="0" max="100">
+            <span id="mean-n"></span>
+          </div>
+        </div>
+        <div class="gp-caption"><p>Each curve averages the available models at 101 normalized depths. We interpolate between measured layers before taking the mean and sample standard deviation. For complex containment with a linear probe, the full group has 19 usable runs.</p><a href="assets/research/geoprobe/geoprobe-paper.pdf#page=20" target="_blank" rel="noopener">View printed Fig. 7</a></div>
+      </div>
+    </section>
+
+    <section class="gp-section gp-frame" id="pca" aria-labelledby="pca-title">
+      <div class="gp-heading">
+        <p class="gp-kicker">Figure 2 &nbsp; / &nbsp; Principal component analysis</p>
+        <h2 id="pca-title">How many components does a probe need?</h2>
+        <p>Before fitting a probe, GeoProbe compresses the hidden state with principal component analysis (PCA). This separate experiment samples five layers of Llama-3-70B on gravity with a linear probe.</p>
+      </div>
+      <div class="gp-panel pca-layout">
+        <div>
+          <div class="gp-panel-head"><h3 id="pca-axis">Test R²</h3><label class="gp-check"><input type="checkbox" id="pca-delta"> Difference from 5,000</label></div>
+          <div id="pca-plot"></div>
+          <div class="gp-scrub"><label for="pca-layer">Layer <output id="pca-depth" for="pca-layer">20</output></label>
+            <input type="range" id="pca-layer" min="0" max="80" step="20" value="20"></div>
+        </div>
+        <div class="pca-table">
+          <h3>Retained components</h3>
+          <p>Select a value of <i>k</i> to highlight its curve.</p>
+          <div id="pca-keys"></div><p id="pca-out" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="gp-caption"><p>The curves nearly coincide by layer 40. The study uses 1,000 components in the main experiment, except for the two Qwen2-0.5B models, which retain all 896 dimensions.</p><a href="assets/research/geoprobe/geoprobe-paper.pdf#page=14" target="_blank" rel="noopener">View printed Fig. 2</a></div>
+    </section>
+
+    <section class="gp-section gp-tint" id="scores" aria-labelledby="scores-title">
+      <div class="gp-frame">
+        <div class="gp-heading">
+          <p class="gp-kicker">Table 4 &nbsp; / &nbsp; Published scores</p>
+          <h2 id="scores-title">Compare all 20 models</h2>
+          <p>These are the values printed in Table 4. Darker cells indicate higher scores within a task. Select a score to open that model, prompt and probe in the layer explorer.</p>
+        </div>
+        <div class="gp-panel">
+          <div class="gp-controls gp-table-controls">
+            <label>Task<select id="table-task"></select></label>
+            <label>Order by<select id="table-order"></select></label>
+            <button class="gp-action" type="button" id="export-table">All 480 scores ↓ CSV</button>
+          </div>
+          <p id="table-note"></p>
+          <div class="gp-table-wrap"><table id="score-table" aria-describedby="table-note"></table></div>
+        </div>
+        <div class="gp-caption"><p>The paper labels these as peak-layer scores. Some archived curves reach different maxima. For example, the naïve linear topology score for BERT is 0.706 in the table, while the archived curve reaches 0.744 at layer 20.</p><a href="assets/research/geoprobe/geoprobe-paper.pdf#page=11" target="_blank" rel="noopener">Original Table 4 ↗</a></div>
+      </div>
+    </section>
 
     <section class="gp-section gp-frame gp-film" id="film" aria-labelledby="film-title">
       <div>
-        <p class="gp-kicker">Project film</p>
+        <p class="gp-kicker">Research film &nbsp; / &nbsp; 60 seconds</p>
         <h2 id="film-title">Geography inside the model</h2>
-        <p>GeoProbe reads the representations a model builds as it processes a prompt. It tests what each layer reveals about a geospatial concept before the model generates any text.</p>
-        <details class="gp-transcript">
-          <summary>Read the film transcript</summary>
-          <ol>
-            <li><time>0:00</time> Where does geography live inside a language model?</li>
-            <li><time>0:08</time> Pass a prompt through a frozen model. Read every layer and train a small probe to recover a known target.</li>
-            <li><time>0:17</time> Test distance decay, local spatial autocorrelation, hierarchical containment, and topological relations.</li>
-            <li><time>0:29</time> Compare three prompt levels, from entities alone to a structured prompt with additional context.</li>
-            <li><time>0:39</time> BERT-large led topology at all three prompt levels. With naïve prompts and a linear probe, it scored 0.706 balanced accuracy, compared with 0.379 for Llama-3-70B and 0.392 for Qwen2-72B.</li>
-            <li><time>0:51</time> Choose a model and a layer for the geospatial concept you need. Read the GeoProbe paper for the full comparison.</li>
-          </ol>
-        </details>
+        <p>See how the probes work and where the smallest model outperforms much larger ones.</p>
+        <div class="gp-chapters" aria-label="Film chapters">
+          <button data-seek="0">00:00 &nbsp; The question</button>
+          <button data-seek="8">00:08 &nbsp; How probing works</button>
+          <button data-seek="17">00:17 &nbsp; Four geographic tasks</button>
+          <button data-seek="29">00:29 &nbsp; Three prompts</button>
+          <button data-seek="39">00:39 &nbsp; BERT and topology</button>
+          <button data-seek="51">00:51 &nbsp; Explore the layers</button>
+        </div>
       </div>
       <figure class="gp-film-frame">
-        <video controls playsinline preload="metadata" poster="assets/research/geoprobe/geoprobe-film-poster.webp" width="1600" height="900" aria-label="GeoProbe, a one-minute research film">
-          <source src="assets/research/geoprobe/geoprobe-film.mp4" type="video/mp4">
-          <a href="assets/research/geoprobe/geoprobe-film.mp4">Open the GeoProbe film</a>
+        <video controls playsinline preload="metadata" poster="assets/research/geoprobe/geoprobe-film-poster.webp" width="1600" height="900" aria-label="GeoProbe, narrated research film">
+          <source src="assets/research/geoprobe/geoprobe-film.mp4?v=2" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="assets/research/geoprobe/geoprobe-film.vtt">
+          <a href="assets/research/geoprobe/geoprobe-film.mp4?v=2">Open the GeoProbe film</a>
         </video>
-        <figcaption><span>GeoProbe research film</span><span>1:00</span></figcaption>
+        <figcaption><span>English narration · CC</span><a href="assets/research/geoprobe/geoprobe-film.mp4?v=2" download>Download MP4 ↓</a></figcaption>
       </figure>
+      <details class="gp-transcript">
+        <summary>Read the film transcript</summary>
+        <ol>
+          <li><time>00:00</time><span>Where does geography live inside a language model?</span></li>
+          <li><time>00:04</time><span>GeoProbe looks inside twenty models to find out.</span></li>
+          <li><time>00:08</time><span>We keep each model fixed and read its hidden states, layer by layer.</span></li>
+          <li><time>00:12</time><span>A small predictor, called a probe, tests what we can recover.</span></li>
+          <li><time>00:17</time><span>How does distance affect interaction between counties?</span></li>
+          <li><time>00:20</time><span>Do neighboring cities have similar incomes?</span></li>
+          <li><time>00:23</time><span>Does a city belong to a given state?</span></li>
+          <li><time>00:26</time><span>And how do two shapes relate in space?</span></li>
+          <li><time>00:29</time><span>We ask each question three ways, starting with just names or shapes.</span></li>
+          <li><time>00:34</time><span>Adding context helped every model on the distance task.</span></li>
+          <li><time>00:39</time><span>For topology, the smallest model surprised us.</span></li>
+          <li><time>00:43</time><span>BERT led at all three prompt levels.</span></li>
+          <li><time>00:46</time><span>With shapes alone, its balanced accuracy reached nearly seventy-one percent.</span></li>
+          <li><time>00:51</time><span>Explore the results yourself. Pick a model and a prompt.</span></li>
+          <li><time>00:55</time><span>Then move through its layers to see where the signal is strongest.</span></li>
+        </ol>
+      </details>
     </section>
-
     <section class="gp-section gp-concepts" id="concepts" aria-labelledby="concepts-title">
       <div class="gp-frame">
         <div class="gp-section-heading">
@@ -164,112 +362,13 @@
       </div>
     </section>
 
-    <section class="gp-section gp-method" id="method" aria-labelledby="method-title">
-      <div class="gp-frame">
-        <div class="gp-section-heading">
-          <h2 id="method-title">How a layer is probed</h2>
-          <p>The language model’s weights stay fixed. GeoProbe trains and evaluates a separate readout at each layer.</p>
-        </div>
-        <div class="gp-workflow" data-workflow data-active="0">
-          <div class="gp-workflow-top">
-            <ol class="gp-step-controls" aria-label="Probing steps">
-              <li><button type="button" class="gp-step" data-step="0" aria-pressed="true" disabled>1. Prompt</button></li>
-              <li><button type="button" class="gp-step" data-step="1" aria-pressed="false" disabled>2. Read the layers</button></li>
-              <li><button type="button" class="gp-step" data-step="2" aria-pressed="false" disabled>3. Train probes</button></li>
-              <li><button type="button" class="gp-step" data-step="3" aria-pressed="false" disabled>4. Test the readout</button></li>
-            </ol>
-            <button type="button" class="gp-play" data-play-workflow aria-pressed="false" hidden><span aria-hidden="true">▶</span> Play walkthrough</button>
-          </div>
-          <div class="gp-flow-illustration" aria-hidden="true">
-            <div class="gp-flow-node" data-node="0">
-              <span class="gp-flow-sample"><span>Place A</span><span>Place B</span></span>
-              <span>Input</span>
-            </div>
-            <div class="gp-flow-node" data-node="1">
-              <span class="gp-flow-layers"><i></i><i></i><i></i><i></i><i></i></span>
-              <span>Frozen model</span>
-            </div>
-            <div class="gp-flow-node" data-node="2">
-              <span class="gp-flow-probe"><i></i><i></i><i></i></span>
-              <span>PCA + probe</span>
-            </div>
-            <div class="gp-flow-node" data-node="3">
-              <span class="gp-flow-score"><i></i><i></i><i></i><i></i></span>
-              <span>Test score</span>
-            </div>
-          </div>
-          <div class="gp-step-copy" aria-live="polite">
-            <p data-step-copy="0">For each example, pass in the entities alone, add a short instruction, or add a structured prompt with more context.</p>
-            <p data-step-copy="1">Read a hidden-state vector at every layer, including the embedding output. The workflow stops after a single forward pass.</p>
-            <p data-step-copy="2">Reduce the vector with PCA and fit a linear or small nonlinear probe to predict the known target. Only the probe is trained.</p>
-            <p data-step-copy="3">Evaluate on held-out examples. Use <i>R</i>² for numeric targets and balanced accuracy for class labels.</p>
-          </div>
-        </div>
-        <p class="gp-interpretation"><strong>What the score means</strong> A high score tells us the target can be recovered from a representation. It leaves open whether the model uses that information when generating an answer.</p>
+    <dialog id="printed" aria-labelledby="printed-title">
+      <div class="gp-panel-head"><h3 id="printed-title">Manuscript figure</h3>
+        <div class="gp-tools"><a id="printed-pdf" href="assets/research/geoprobe/geoprobe-paper.pdf" target="_blank" rel="noopener">View in PDF ↗</a>
+          <button type="button" id="printed-zoom">Enlarge</button><button type="button" id="printed-close" autofocus>Close ×</button></div>
       </div>
-    </section>
-
-    <section class="gp-section gp-frame gp-results" id="results" aria-labelledby="results-title">
-      <div class="gp-section-heading">
-        <div>
-          <p class="gp-kicker">Reported results</p>
-          <h2 id="results-title">Compare the readouts</h2>
-        </div>
-        <p>Change the concept, prompt, or probe to explore published peak-layer test scores for four representative models.</p>
-      </div>
-      <div class="gp-results-layout">
-        <div class="gp-chart" data-chart>
-          <form class="gp-chart-controls" aria-label="Filter published scores" hidden>
-            <label>Concept
-              <select name="concept">
-                <option value="0">Distance decay</option>
-                <option value="1">Local spatial autocorrelation</option>
-                <option value="2">Hierarchical containment</option>
-                <option value="3" selected>Topological relations</option>
-              </select>
-            </label>
-            <label>Prompt
-              <select name="prompt">
-                <option value="0" selected>Naïve</option>
-                <option value="1">Simple</option>
-                <option value="2">Complex</option>
-              </select>
-            </label>
-            <label>Probe
-              <select name="probe">
-                <option value="0" selected>Linear</option>
-                <option value="1">MLP</option>
-              </select>
-            </label>
-          </form>
-          <p class="gp-metric-label" data-metric>Balanced accuracy · peak layer</p>
-          <ol class="gp-bars" aria-label="Reported scores">
-            <li style="--gp-score:.706;--gp-bar-color:#7052c1"><span>BERT-large-cased</span><i aria-hidden="true"></i><strong>0.706</strong></li>
-            <li style="--gp-score:.337;--gp-bar-color:#117d77"><span>Llama-3.1-8B</span><i aria-hidden="true"></i><strong>0.337</strong></li>
-            <li style="--gp-score:.379;--gp-bar-color:#117d77"><span>Llama-3-70B</span><i aria-hidden="true"></i><strong>0.379</strong></li>
-            <li style="--gp-score:.392;--gp-bar-color:#a34e20"><span>Qwen2-72B</span><i aria-hidden="true"></i><strong>0.392</strong></li>
-          </ol>
-          <p class="gp-chart-note" data-chart-note>Naïve prompts supply place names or geometry strings alone.</p>
-          <p class="gp-chart-note">Each score uses that model’s highest-scoring layer for the selected settings. See <a href="assets/research/geoprobe/geoprobe-paper.pdf#page=11">Table 4 in the manuscript</a>.</p>
-          <p class="sr-only" data-chart-status role="status"></p>
-        </div>
-        <div class="gp-findings">
-          <article>
-            <h3>Different concepts emerge at different depths</h3>
-            <p>Gravity signals from numeric inputs and topology appeared early. Containment developed further into the model, and spatial autocorrelation often peaked near the middle under complex prompts.</p>
-          </article>
-          <article>
-            <h3>Context changes what a probe can recover</h3>
-            <p>Complex prompts improved average linear-probe scores on all four tasks over simple prompts. Adding only a short instruction barely changed average topology scores.</p>
-          </article>
-          <article>
-            <h3>BERT remained a strong baseline</h3>
-            <p>BERT-large led topology at every prompt level and containment under naïve and simple prompts, despite having fewer parameters than the large Llama and Qwen models.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
+      <div class="printed-content"><img id="printed-image" alt=""></div>
+    </dialog>
     <section class="gp-section gp-paper" id="paper" aria-labelledby="paper-title">
       <div class="gp-frame gp-paper-inner">
         <div>
@@ -282,6 +381,16 @@
         <div class="gp-actions">
           <a class="gp-button gp-button-primary" href="assets/research/geoprobe/geoprobe-paper.pdf" download>Download paper PDF <span aria-hidden="true">↓</span></a>
           <a class="gp-button gp-button-outline" href="https://doi.org/10.6084/m9.figshare.33040790">Code, prompts &amp; data <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gp-bib">
+          <div class="gp-panel-head"><h3>BibTeX</h3><button class="gp-button gp-button-outline" id="copy-cite">Copy BibTeX</button></div>
+          <pre id="bibtex">@article{zhou2026geoprobe,
+  title = {{GeoProbe}: Layer-wise probing of core geospatial concepts in large language models},
+  author = {Zhou, Bing and Wang, Junbo and Yang, Yifan and Zou, Lei and Kang, Yuhao and Huang, Xiao},
+  journal = {International Journal of Geographical Information Science},
+  year = {2026},
+  doi = {10.1080/13658816.2026.2756583}
+}</pre>
         </div>
       </div>
     </section>
@@ -345,6 +454,8 @@
 
   <button type="button" class="scroll-top" aria-label="Scroll to top" hidden><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/geoprobe.js" defer></script>
+  <script src="assets/js/geoprobe.js?v=2" defer></script>
+  <script src="assets/js/geoprobe-maps.js" defer></script>
+  <script src="assets/js/geoprobe-figures.js" defer></script>
 </body>
 </html>

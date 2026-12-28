@@ -163,7 +163,7 @@
       "role": "Research Mentee",
       "affiliation": "Harvard University",
       "period": "2026–Present",
-      "topic": "Extreme Heat & Human Behavior Change",
+      "topic": "Earth observation foundation models and geolocation.",
       "affiliation_label": "Internship host",
       "department": "Center for Geographic Analysis · Spatial Data Lab Internship Program"
     }
@@ -215,7 +215,7 @@
   "school_logos": {
     "University of Tennessee, Knoxville": "assets/images/education/ut-knoxville.svg",
     "Rice University": "assets/images/education/rice.png",
-    "University of Hong Kong": "https://www.hku.hk/adobe/dynamicmedia/deliver/dm-aid--e220d385-e7d6-4b0b-9eab-f183eb6117a5/Frame%2011205.png.webp?preferwebp=true&width=1280",
+    "University of Hong Kong": "assets/images/education/hku-shield.png",
     "Mount Holyoke College": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Mount_Holyoke_College_logo.svg",
     "University of California, Irvine": "https://brand.uci.edu/logos/_img/ucirvine-monogram.png",
     "New York University": "https://upload.wikimedia.org/wikipedia/commons/6/66/Nyu_stacked_color.svg",

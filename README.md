@@ -17,7 +17,7 @@ grind-lab-website/
 ├── research.html           # Four illustrated research directions and their projects
 ├── projects.html           # Redirect for the former research URL
 ├── publications.html       # Filterable publications catalog
-├── geoprobe.html           # In-press GeoProbe record
+├── geoprobe.html           # GeoProbe project, interactive demonstrations, film, and paper
 ├── resources.html          # Resource list in reverse chronological order
 ├── aag-2026-giser.html     # The 2026 AAG GISER Symposium program
 ├── team.html               # Team members and research mentees

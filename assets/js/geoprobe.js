@@ -250,8 +250,21 @@
 
   const film = document.querySelector('#film video');
   const playFilm = () => film.play().catch(() => film.focus());
+  const chapters = Array.from(document.querySelectorAll('#film [data-seek]'));
+  const latestFirst = chapters.slice().reverse();
+  let currentChapter;
+  function highlightChapter() {
+    const active = film.ended ? null : latestFirst.find(button => film.currentTime >= Number(button.dataset.seek));
+    if (active === currentChapter) return;
+    currentChapter?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current', 'time');
+    currentChapter = active;
+  }
+  film.addEventListener('play', highlightChapter);
+  film.addEventListener('timeupdate', highlightChapter);
+  film.addEventListener('ended', highlightChapter);
   document.querySelector('[data-watch]').addEventListener('click', playFilm);
-  document.querySelectorAll('[data-seek]').forEach(button => {
+  chapters.forEach(button => {
     button.addEventListener('click', () => {
       film.currentTime = Number(button.dataset.seek);
       playFilm();

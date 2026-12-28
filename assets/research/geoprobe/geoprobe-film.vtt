@@ -1,54 +1,66 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:03.850
-Where does geography live inside a language model?
+00:00:00.490 --> 00:00:04.580 line:4%
+Do these two shapes touch,
+or do they overlap?
 
-00:00:04.050 --> 00:00:07.600
-GeoProbe looks inside twenty models to find out.
+00:00:04.970 --> 00:00:07.460 line:4%
+Now take away the picture.
 
-00:00:08.100 --> 00:00:12.350
-We keep each model fixed
-and read its hidden states, layer by layer.
+00:00:07.650 --> 00:00:10.280 line:4%
+All you have are coordinates.
 
-00:00:12.500 --> 00:00:16.750
-A small predictor, called a probe,
-tests what we can recover.
+00:00:11.010 --> 00:00:13.980 line:4%
+Could a language model tell the difference?
 
-00:00:17.200 --> 00:00:20.100
-How does distance affect
-interaction between counties?
+00:00:14.460 --> 00:00:16.950 line:4%
+With GeoProbe, we looked inside
 
-00:00:20.300 --> 00:00:23.100
-Do neighboring cities have similar incomes?
+00:00:16.980 --> 00:00:19.420 line:4%
+twenty models to find out.
 
-00:00:23.300 --> 00:00:25.950
-Does a city belong to a given state?
+00:00:20.480 --> 00:00:22.190 line:4%
+We kept each model fixed.
 
-00:00:26.100 --> 00:00:28.850
-And how do two shapes relate in space?
+00:00:22.700 --> 00:00:25.760 line:4%
+At every layer, we trained a small predictor,
 
-00:00:29.300 --> 00:00:33.850
-We ask each question three ways,
-starting with just names or shapes.
+00:00:25.790 --> 00:00:29.260 line:4%
+called a probe, to read the information
+stored there.
 
-00:00:34.000 --> 00:00:38.600
-Adding context helped every model
-on the distance task.
+00:00:29.570 --> 00:00:32.090 line:4%
+We tested four ideas from geography.
 
-00:00:39.250 --> 00:00:43.000
-For topology, the smallest model surprised us.
+00:00:32.240 --> 00:00:34.610 line:4%
+How distance affects interaction,
 
-00:00:43.250 --> 00:00:46.000
-BERT led at all three prompt levels.
+00:00:34.850 --> 00:00:36.800 line:4%
+how incomes cluster,
 
-00:00:46.200 --> 00:00:50.500
-With shapes alone, its balanced accuracy
-reached nearly seventy-one percent.
+00:00:36.960 --> 00:00:39.320 line:4%
+which state a city belongs to,
 
-00:00:51.300 --> 00:00:55.100
-Explore the results yourself.
-Pick a model and a prompt.
+00:00:39.880 --> 00:00:42.520 line:4%
+and how two shapes relate in space.
 
-00:00:55.250 --> 00:00:59.450
-Then move through its layers
-to see where the signal is strongest.
+00:00:43.090 --> 00:00:45.970 line:4%
+Here, the smallest model in our study
+
+00:00:46.010 --> 00:00:47.800 line:4%
+came out on top.
+
+00:00:48.010 --> 00:00:49.870 line:4%
+With coordinates alone,
+
+00:00:49.900 --> 00:00:53.450 line:4%
+BERT reached 70.6% balanced accuracy.
+
+00:00:53.900 --> 00:00:55.340 line:4%
+Explore GeoProbe.
+
+00:00:55.410 --> 00:00:57.490 line:4%
+Choose a model and follow the signal,
+
+00:00:57.690 --> 00:00:59.400 line:4%
+layer by layer.

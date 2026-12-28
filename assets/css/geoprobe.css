@@ -364,6 +364,12 @@
 .gp-chapters { display: grid; margin-top: 1rem; }
 .gp-chapters button { text-align: left; color: var(--teal); font-size: .87rem; font-weight: 700; padding: .35rem 0; border-bottom: 1px solid #d9e2e6; }
 .gp-chapters button:hover { text-decoration: underline; }
+.gp-chapters button[aria-current="time"] {
+  background: #e1f5ef;
+  color: #155955;
+  box-shadow: inset 3px 0 #217971;
+  padding-inline-start: .6rem;
+}
 .gp-transcript, .gp-bib { grid-column: 1/-1; width: 100%; }
 .gp-transcript { margin: 0; }
 .gp-transcript summary { font-size: .95rem; }

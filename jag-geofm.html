@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Call for papers on geospatial foundation models for heatwaves, droughts, wildfires, floods and other climatic extremes. Submissions close December 31, 2027.">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Geospatial Foundation Models for Climatic Extremes">
+  <meta property="og:description" content="A JAG special issue on detecting, mapping and forecasting climatic extremes with geospatial foundation models.">
+  <meta property="og:image" content="https://bingzhou.site/assets/resources/jag-geofm/climatic-extremes.webp">
+  <meta property="og:image:alt" content="Cartographic illustration of a watershed facing wildfire and flooding.">
+  <meta property="og:url" content="https://bingzhou.site/jag-geofm.html">
+  <title>Geospatial Foundation Models for Climatic Extremes — GRIND Lab</title>
+  <link rel="canonical" href="https://bingzhou.site/jag-geofm.html">
+  <link rel="icon" type="image/png" href="assets/images/logo/grind-icon.png">
+  <link rel="stylesheet" href="assets/fonts/fontawesome/icons.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/jag-geofm.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a class="nav-brand" href="index.html" aria-label="GRIND Lab home">
+        <img src="assets/images/logo/grind-tennessee.png" alt="GRIND Lab" width="640" height="173">
+      </a>
+      <div class="affiliation">University of Tennessee<span>Knoxville</span></div>
+      <a class="pi-avatar" href="https://bzbarrett.github.io/" aria-label="Bing Zhou’s personal website" title="Principal Investigator · Bing Zhou’s personal website">
+        <span class="pi-hint" aria-hidden="true">PI <span class="pi-arrow"></span></span>
+        <span class="nav-portrait" aria-hidden="true">
+          <span class="portrait-turn">
+            <img class="portrait-face" src="assets/images/team/bing-zhou-avatar.jpg" alt="" width="40" height="40">
+            <img class="portrait-face portrait-back" src="assets/images/team/bing-zhou-avatar-illustrated.webp" alt="" width="40" height="40">
+          </span>
+        </span>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="news.html">News</a></li>
+        <li><a class="nav-link" href="research.html">Research</a></li>
+        <li><a class="nav-link" href="publications.html">Publication</a></li>
+        <li><a class="nav-link" href="team.html">Team</a></li>
+        <li><a class="nav-link" href="resources.html" aria-current="location">Resource</a></li>
+        <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn-apply" href="apply.html">Apply</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="jag" id="main-content" tabindex="-1">
+    <header class="jag-hero">
+      <div class="jag-frame">
+        <a class="jag-back" href="resources.html"><span aria-hidden="true">←</span> All resources</a>
+        <div class="jag-hero-grid">
+          <div class="jag-hero-copy">
+            <p class="jag-label jag-hero-label">JAG Special Issue <span aria-hidden="true"></span> Call for Papers</p>
+            <h1>Geospatial Foundation Models <span class="jag-title-end">for <em>Climatic Extremes</em></span></h1>
+            <p class="jag-hero-description">How well can geospatial foundation models detect, map and forecast extremes? This issue asks what evidence is needed to use them in disaster response.</p>
+            <div class="jag-actions">
+              <a class="jag-button" href="#submissions">Submission details <span aria-hidden="true">↓</span></a>
+              <a class="jag-link" href="#topics">Explore the topics <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="jag-hero-art">
+            <img src="assets/resources/jag-geofm/climatic-extremes.webp"
+              srcset="assets/resources/jag-geofm/climatic-extremes-600.webp 600w, assets/resources/jag-geofm/climatic-extremes.webp 1440w"
+              sizes="(max-width: 820px) 90vw, (max-width: 1410px) 48vw, 687px"
+              width="1440" height="960" fetchpriority="high"
+              alt="Illustrated aerial atlas of a watershed where a satellite observes wildfires in the mountains and flooding near a coastal city.">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="jag-brief">
+      <div class="jag-frame jag-brief-inner">
+        <div class="jag-brief-date">
+          <i class="fas fa-calendar" aria-hidden="true"></i>
+          <span>Submission deadline</span>
+          <time datetime="2027-12-31">December 31, 2027</time>
+        </div>
+        <nav class="jag-jump" aria-label="On this page">
+          <a href="#scope">Scope</a>
+          <a href="#topics">Topics</a>
+          <a href="#editors">Guest editors</a>
+          <a href="#submissions">Submissions</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="jag-frame jag-section jag-scope" id="scope" aria-labelledby="scope-title">
+      <div>
+        <p class="jag-label">The research question</p>
+        <h2 id="scope-title">How reliable are models<br class="jag-desktop-break"> when extremes break records?</h2>
+        <p>Heatwaves, droughts, wildfires, floods, extreme precipitation and tropical cyclones can evolve quickly, occur together and trigger cascading impacts. For rare events, the observations and labels needed to build reliable models are often scarce.</p>
+        <p>Geospatial foundation models (GeoFMs) learn from large Earth observation, weather and geospatial archives. This issue asks when those models transfer to new hazards and regions, and how they can support early warning, emergency response and climate adaptation.</p>
+        <aside class="jag-evidence" aria-label="Evaluation priorities">
+          <i class="fas fa-check" aria-hidden="true"></i>
+          <div>
+            <strong>Independent validation encouraged</strong>
+            <p>Test on held-out events and regions, use independent reference data, and compare with well-tuned task-specific approaches.</p>
+          </div>
+        </aside>
+      </div>
+      <aside class="jag-journal" aria-labelledby="journal-title">
+        <p class="jag-label">The journal</p>
+        <div class="jag-journal-main">
+          <img src="assets/resources/jag-geofm/jag-cover.webp" width="390" height="520" loading="lazy" alt="Elsevier journal cover featuring a collage of Earth observation images.">
+          <div>
+            <p class="jag-journal-publisher">Elsevier <span aria-hidden="true">/</span> Open access</p>
+            <h3 id="journal-title">International Journal of Applied Earth Observation and Geoinformation</h3>
+            <a class="jag-link" href="https://www.sciencedirect.com/science/journal/03032434">Visit the journal <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <dl class="jag-metrics">
+          <div><dt>Impact Factor</dt><dd>8.2</dd></div>
+          <div><dt>CiteScore</dt><dd>14.6</dd></div>
+        </dl>
+        <p class="jag-metric-source">Metrics displayed by ScienceDirect in December 2026.</p>
+      </aside>
+    </section>
+
+    <section class="jag-topics" id="topics" aria-labelledby="topics-title">
+      <div class="jag-frame jag-section">
+        <div class="jag-section-heading">
+          <div>
+            <p class="jag-label">Scope of the call</p>
+            <h2 id="topics-title">Topics of interest</h2>
+          </div>
+          <p>We welcome original research, reviews, and papers introducing benchmarks or datasets.</p>
+        </div>
+        <ul class="jag-topic-grid">
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-satellite" aria-hidden="true"></i></span>
+            <h3>Pretraining &amp; architectures</h3>
+            <p>Build GeoFMs that learn from multiple sensors and observation times to capture rare, rapidly evolving events.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+            <h3>Hazard mapping &amp; prediction</h3>
+            <p>Detect and map urban heat, flash drought, wildfire, inundation and storm damage.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
+            <h3>Multimodal learning</h3>
+            <p>Combine Earth observation with field measurements, climate models, socioeconomic data, street imagery, mobility or text.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+            <h3>Agentic GeoAI</h3>
+            <p>Use vision–language models and large language models for rapid mapping, warnings, reporting and decision support.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-flask" aria-hidden="true"></i></span>
+            <h3>Physics &amp; forecasting</h3>
+            <p>Couple Earth observation with physics-informed GeoFMs or weather and climate models for nowcasting, forecasting and downscaling.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-magnifying-glass" aria-hidden="true"></i></span>
+            <h3>Benchmarks &amp; transferability</h3>
+            <p>Measure performance across hazards, regions, sensors and record-breaking events against task-specific baselines.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+            <h3>Responsible deployment</h3>
+            <p>Quantify uncertainty, examine model explanations and bias, and assess energy use in time-critical settings.</p>
+          </li>
+          <li>
+            <span class="jag-topic-icon"><i class="fas fa-handshake" aria-hidden="true"></i></span>
+            <h3>Response &amp; adaptation</h3>
+            <p>Support early warning, emergency response, damage and loss estimation, exposure and vulnerability assessment, and adaptation.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="jag-frame jag-section" id="editors" aria-labelledby="editors-title">
+      <h2 id="editors-title">Meet the guest editors</h2>
+      <ul class="jag-editor-grid">
+        <li class="jag-editor">
+          <img class="jag-portrait jag-portrait-zhou" src="assets/images/team/bing-zhou-portrait.webp" width="540" height="720" loading="lazy" alt="Bing Zhou">
+          <div class="jag-editor-copy">
+            <h3>Bing Zhou</h3>
+            <p class="jag-affiliation">University of Tennessee, Knoxville, USA</p>
+            <p>Assistant Professor of Geography and Sustainability. Leads the GRIND Lab’s work on responsible GeoAI, disaster risk and climate resilience.</p>
+            <div class="jag-editor-links">
+              <a class="jag-link" href="https://geography.utk.edu/people/instructional-faculty/bing-zhou/" aria-label="Bing Zhou’s profile">Profile <span aria-hidden="true">↗</span></a>
+              <a class="jag-link" href="mailto:bzhou11@utk.edu" aria-label="Email Bing Zhou">Email <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="jag-editor">
+          <img class="jag-portrait" src="assets/resources/jag-geofm/prafulla-parlewar.webp" width="236" height="236" loading="lazy" alt="Prafulla Parlewar">
+          <div class="jag-editor-copy">
+            <h3>Prafulla Parlewar</h3>
+            <p class="jag-affiliation">School of Planning and Architecture, New Delhi, India</p>
+            <p>Professor and Head of Urban Planning. Works on applying GIS and remote sensing to urban planning and sustainable development.</p>
+            <div class="jag-editor-links">
+              <a class="jag-link" href="https://spa.ac.in/en/faculty/department-of-urban-planning" aria-label="Prafulla Parlewar’s faculty profile">Profile <span aria-hidden="true">↗</span></a>
+              <a class="jag-link" href="mailto:prafulla.parlewar@spa.ac.in" aria-label="Email Prafulla Parlewar">Email <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="jag-editor">
+          <img class="jag-portrait" src="assets/resources/jag-geofm/brendan-hurley.webp" width="250" height="250" loading="lazy" alt="Brendan Hurley">
+          <div class="jag-editor-copy">
+            <h3>Brendan Hurley</h3>
+            <p class="jag-affiliation">The George Washington University, USA</p>
+            <p>Assistant Professor of Geography. Studies spatial patterns, geospatial statistics and how social vulnerability informs decisions.</p>
+            <div class="jag-editor-links">
+              <a class="jag-link" href="https://geography.columbian.gwu.edu/brendan-hurley" aria-label="Brendan Hurley’s profile">Profile <span aria-hidden="true">↗</span></a>
+              <a class="jag-link" href="mailto:hurley@gwu.edu" aria-label="Email Brendan Hurley">Email <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="jag-editor">
+          <img class="jag-portrait jag-portrait-sadeghi" src="assets/resources/jag-geofm/abolghasem-sadeghi-niaraki.webp" width="450" height="520" loading="lazy" alt="Abolghasem Sadeghi-Niaraki">
+          <div class="jag-editor-copy">
+            <h3>Abolghasem Sadeghi-Niaraki</h3>
+            <p class="jag-affiliation">Sejong University, South Korea</p>
+            <p>Faculty in Computer Science and Engineering. Works on GeoAI, spatial data science and extended reality.</p>
+            <div class="jag-editor-links">
+              <a class="jag-link" href="https://sejong.elsevierpure.com/en/persons/sadeghi-niaraki-abolghasem/" aria-label="Abolghasem Sadeghi-Niaraki’s profile">Profile <span aria-hidden="true">↗</span></a>
+              <a class="jag-link" href="mailto:a.sadeghi@sejong.ac.kr" aria-label="Email Abolghasem Sadeghi-Niaraki">Email <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="jag-editor">
+          <img class="jag-portrait jag-portrait-wang" src="assets/resources/jag-geofm/siqin-wang.webp" width="450" height="489" loading="lazy" alt="Siqin (Sisi) Wang">
+          <div class="jag-editor-copy">
+            <h3>Siqin (Sisi) Wang</h3>
+            <p class="jag-affiliation">University of Southern California, USA</p>
+            <p>Associate Professor (Teaching) of Spatial Sciences. Studies human-centered GeoAI, mobility, health geography and human–climate interactions.</p>
+            <div class="jag-editor-links">
+              <a class="jag-link" href="https://dornsife.usc.edu/spatial/profile/siqin-sisi-wang/" aria-label="Siqin Wang’s profile">Profile <span aria-hidden="true">↗</span></a>
+              <a class="jag-link" href="mailto:siqinwan@usc.edu" aria-label="Email Siqin Wang">Email <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="jag-photo-credit">Portraits from the editors’ institutions and <a href="https://icitconf.org/archive/2025/keynotes.html">ICIT 2025</a>.</p>
+    </section>
+
+    <section class="jag-submissions" id="submissions" aria-labelledby="submissions-title">
+      <div class="jag-frame jag-section jag-submission-grid">
+        <div>
+          <h2 id="submissions-title">Submit your manuscript</h2>
+          <p>In JAG’s Editorial Manager, choose the article type <strong>VSI: GeoFM Climatic Extremes</strong>.</p>
+          <div class="jag-actions">
+            <a class="jag-button" href="https://www.editorialmanager.com/jag/default1.aspx">Open Editorial Manager <span aria-hidden="true">↗</span></a>
+            <a class="jag-link" href="https://www.sciencedirect.com/journal/international-journal-of-applied-earth-observation-and-geoinformation/about/call-for-papers/geospatial-foundation-models-for-climatic-extremes">Official call for papers <span aria-hidden="true">↗</span></a>
+            <a class="jag-link" href="https://www.sciencedirect.com/journal/international-journal-of-applied-earth-observation-and-geoinformation/publish/guide-for-authors">Guide for authors <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <dl class="jag-dates">
+          <div><dt>Submissions open</dt><dd><time datetime="2026-12-31">December 31, 2026</time></dd></div>
+          <div><dt>Submission deadline</dt><dd><time datetime="2027-12-31">December 31, 2027</time></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <!-- Brand -->
+      <div class="footer-brand-col">
+        <img src="assets/images/logo/grind-tennessee.png" alt="GRIND Lab" width="640" height="173">
+        <p>Geospatial Responsible AI for Nature-human Dynamics Laboratory.<br>University of Tennessee, Knoxville.</p>
+        <div class="footer-social">
+          <a href="https://github.com/bzbarrett" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://scholar.google.com/citations?user=ehw9A-EAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/bing-zhou-a90b98239/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publication</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="resources.html">Resource</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="apply.html">Apply</a></li>
+        </ul>
+      </div>
+
+      <!-- Research Links -->
+      <div class="footer-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="research.html#disaster-resilience">Urban resilience</a></li>
+          <li><a href="research.html#environmental-justice">Urban inequality</a></li>
+          <li><a href="research.html#spatial-data-science">Geospatial foundation models</a></li>
+          <li><a href="research.html#responsible-geoai">Responsible GeoAI</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Dept. of Geography &amp; Sustainability</li>
+          <li>University of Tennessee, Knoxville</li>
+          <li>Knoxville, TN 37996</li>
+          <li><a href="mailto:bzhou11@utk.edu">bzhou11@utk.edu</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <span>&copy; 2026 GRIND Lab, University of Tennessee, Knoxville. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top" aria-label="Scroll to top" hidden><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

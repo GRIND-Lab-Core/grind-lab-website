@@ -24,18 +24,10 @@
   --jag-display: "Instrument Serif", Georgia, serif;
 }
 
-.jag-nav, .jag, .jag-footer {
+.jag, .jag-footer {
   background: var(--jag-night);
   color: var(--jag-paper);
 }
-
-.jag-nav .nav-container, .jag-nav .affiliation, .jag-nav .nav-menu { border-color: var(--jag-line); }
-.jag-nav .nav-menu { background-color: var(--jag-night); }
-.jag-nav .nav-brand img { padding: .18rem .25rem; border-radius: 3px; background: var(--jag-paper); }
-.jag-nav .pi-hint { color: var(--jag-gold); }
-.jag-nav .nav-link:is([aria-current], :hover) { color: var(--jag-paper); }
-.jag-nav .hamburger span { background: var(--jag-paper); }
-.jag-nav :focus-visible { outline-color: var(--jag-gold); }
 
 .jag {
   display: grid;

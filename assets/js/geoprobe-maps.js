@@ -28,7 +28,18 @@
   }));
   let task = 0, view = 11, county, pinned = null;
   let data, paths, thumbs, tiles;
-  const shade = value => value == null ? missing : scales[task][Math.min(256,Math.round(256*value/limits[task]))];
+  const stops = [0, .25, .5, 1, 2, 4, 8];
+  const contrast = $('#map-contrast');
+  function shade(value, t = task) {
+    if (value == null) return missing;
+    let f = Math.min(1, value/limits[t]);
+    if (t === 1 && contrast.checked && f < 1) {
+      const j = stops.findIndex(stop => stop > value);
+      const progress = (value - stops[j-1]) / (stops[j]-stops[j-1]);
+      f = (j-1+progress)/(stops.length-1);
+    }
+    return scales[t][Math.round(256*f)];
+  }
   const score = value => value == null ? 'No data' : value.toFixed(3);
 
   function showCounty(i) {
@@ -60,7 +71,11 @@
     $('#map-story').textContent = stories[t];
     $('#map-ref').href = 'assets/research/geoprobe/geoprobe-paper.pdf#page='+[15,16,18][t];
     $('#map-ref').textContent = `View printed Fig. ${t+3}`;
-    $('#map-scale').innerHTML = `<b>${t===2?'Fraction correct':'Mean absolute error'}</b> 0 <i style="background:linear-gradient(90deg,${colors[t].join(',')})"></i> ${limits[t]} <span><i style="background:${missing}"></i> No data</span>`;
+    $('#contrast-setting').hidden = t !== 1;
+    const ticks = t === 1 && contrast.checked ? stops : [0, limits[t]];
+    const ramp = `<div class="map-ramp"><i style="background:linear-gradient(90deg,${colors[t].join(',')})"></i>
+      <div>${ticks.map(v => `<span>${v}</span>`).join('')}</div></div>`;
+    $('#map-scale').innerHTML = `<b>${t===2?'Fraction correct':'Mean absolute error'}</b> ${ramp} <span><i style="background:${missing}"></i> No data</span>`;
     // Draw all 12 miniature county views for this task from the same paths.
     const [width, height] = data.size;
     tiles.forEach((tile,j) => {
@@ -96,8 +111,7 @@
     ctx.clearRect(0,0,width,height);
     ctx.lineWidth = 6;
     data.maps[experiment.task][index].forEach((v,i) => {
-      const color = v == null ? missing : scales[experiment.task][Math.min(256,Math.round(256*v/limits[experiment.task]))];
-      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.fillStyle = ctx.strokeStyle = shade(v, experiment.task);
       ctx.stroke(thumbs[i]);
       ctx.fill(thumbs[i],'evenodd');
     });
@@ -160,6 +174,10 @@
       pinned = null;
       showCounty(home);
       enlarge(11);
+    };
+    contrast.onchange = () => {
+      drawMaps(task);
+      preview();
     };
     showCounty(home);
     drawMaps(0);

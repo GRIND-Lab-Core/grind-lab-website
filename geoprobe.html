@@ -14,7 +14,7 @@
   <meta property="og:title" content="GeoProbe — Geography inside the model">
   <meta property="og:description" content="An interactive GRIND Lab project on layer-wise probing of geographic concepts in large language models.">
   <meta property="og:image" content="https://bingzhou.site/assets/research/geoprobe/geoprobe-film-poster.webp">
-  <link rel="stylesheet" href="assets/css/geoprobe.css?v=2">
+  <link rel="stylesheet" href="assets/css/geoprobe.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -183,6 +183,7 @@
             <div class="gp-panel-head"><h3 id="map-title">Loading county maps…</h3><button id="reset-map" type="button" class="gp-action">Reset</button></div>
             <div id="map-large"></div>
             <div id="map-scale"></div>
+            <label class="gp-check" id="contrast-setting" hidden><input type="checkbox" id="map-contrast" checked> Expand the color scale for small errors</label>
             <div class="gp-county"><label>County<input type="search" id="county-search" autocomplete="off" placeholder="Find a county" list="county-list"></label><datalist id="county-list"></datalist><output for="county-search" id="county-value"></output></div>
           </div>
           <div class="map-compare">
@@ -195,7 +196,7 @@
       <div class="gp-caption"><p id="map-story"></p><a id="map-ref" target="_blank" rel="noopener" href="assets/research/geoprobe/geoprobe-paper.pdf#page=15">View printed Fig. 3</a></div>
       <details class="gp-note"><summary>How the maps were rebuilt</summary>
         <p>The archived map inputs cover four base models and three prompts. They are independent of the layer slider. Gravity uses the supplied county means. For local Moran’s I and containment, we joined all geocoded records in the map files to <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">2024 U.S. Census county boundaries</a> in the contiguous United States and averaged within each county. These map files include training and test records.</p>
-        <p>Figure 5b is captioned as balanced accuracy. Its source map field is a correct-prediction indicator, so this reconstruction labels the county mean as the fraction correct. The layer plots use balanced accuracy. Colors saturate at the printed scale limits. The readout gives the underlying value.</p>
+        <p>Figure 5b is captioned as balanced accuracy. Its source map field is a correct-prediction indicator, so this reconstruction labels the county mean as the fraction correct. The layer plots use balanced accuracy. Colors saturate at the printed scale limits. On the local Moran’s I maps, the expanded scale assigns equal space to each labeled interval. Uncheck it for a linear scale. The numerical readout stays the same.</p>
       </details>
     </section>
     <section class="gp-section gp-tint" id="averages" aria-labelledby="averages-title">
@@ -454,8 +455,8 @@
 
   <button type="button" class="scroll-top" aria-label="Scroll to top" hidden><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/geoprobe.js?v=2" defer></script>
-  <script src="assets/js/geoprobe-maps.js" defer></script>
+  <script src="assets/js/geoprobe.js?v=3" defer></script>
+  <script src="assets/js/geoprobe-maps.js?v=2" defer></script>
   <script src="assets/js/geoprobe-figures.js" defer></script>
 </body>
 </html>

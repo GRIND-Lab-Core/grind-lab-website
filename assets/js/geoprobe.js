@@ -229,8 +229,10 @@
     }
     function play() {
       cancelAnimationFrame(frame);
-      const start = performance.now();
+      let start;
       function tick(now) {
+        // The first frame timestamp can precede the click that scheduled it.
+        if (start === undefined) start = now;
         const elapsed = Math.min(scene.duration, (now - start) / 1000);
         render(elapsed);
         if (elapsed < scene.duration) frame = requestAnimationFrame(tick);

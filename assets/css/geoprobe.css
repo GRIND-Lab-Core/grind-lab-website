@@ -113,6 +113,7 @@
 .gp-jump a:hover { text-decoration-color: var(--gp-mint); }
 .gp-jump a:focus-visible { outline-color: var(--gp-mint); }
 
+#film.gp-film { padding-bottom: 0; }
 .gp-film {
   display: grid;
   grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);

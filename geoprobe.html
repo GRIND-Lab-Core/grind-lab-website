@@ -14,7 +14,7 @@
   <meta property="og:title" content="GeoProbe — Geography inside the model">
   <meta property="og:description" content="An interactive GRIND Lab project on layer-wise probing of geographic concepts in large language models.">
   <meta property="og:image" content="https://bingzhou.site/assets/research/geoprobe/geoprobe-film-poster.webp?v=3">
-  <link rel="stylesheet" href="assets/css/geoprobe.css?v=4">
+  <link rel="stylesheet" href="assets/css/geoprobe.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -71,13 +71,53 @@
     </header>
     <nav class="gp-jump" aria-label="On this project page">
       <div class="gp-frame">
-        <a href="#method">Framework</a><a href="#results">Layer explorer</a><a href="#maps">County maps</a>
+        <a href="#film">Film</a><a href="#method">Framework</a><a href="#results">Layer explorer</a><a href="#maps">County maps</a>
         <a href="#averages">Prompts</a><a href="#pca">PCA</a><a href="#scores">Table 4</a>
-        <a href="#film">Film</a><a href="#concepts">Concepts</a><a href="#paper">Cite</a>
+        <a href="#concepts">Concepts</a><a href="#paper">Cite</a>
       </div>
     </nav>
     <noscript><p class="gp-frame">For interactive figures, enable JavaScript. All seven figures are available in the <a href="assets/research/geoprobe/geoprobe-paper.pdf">paper</a>.</p></noscript>
     <p id="data-error" class="gp-frame" role="alert" hidden></p>
+    <section class="gp-section gp-frame gp-film" id="film" aria-labelledby="film-title">
+      <div>
+        <p class="gp-kicker">Research film &nbsp; / &nbsp; 60 seconds</p>
+        <h2 id="film-title">Geography inside the model</h2>
+        <p>Can a language model tell when two shapes overlap? Follow the coordinates through BERT and compare its results with 19 other models.</p>
+        <div class="gp-chapters" aria-label="Film chapters">
+          <button type="button" data-seek="0">00:00 &nbsp; Touch or overlap?</button>
+          <button type="button" data-seek="4.91">00:05 &nbsp; Coordinates as text</button>
+          <button type="button" data-seek="20">00:20 &nbsp; A probe at every layer</button>
+          <button type="button" data-seek="29.51">00:30 &nbsp; Four geographic tasks</button>
+          <button type="button" data-seek="43">00:43 &nbsp; BERT and topology</button>
+          <button type="button" data-seek="53.8">00:54 &nbsp; Explore GeoProbe</button>
+        </div>
+      </div>
+      <figure class="gp-film-frame">
+        <video controls playsinline preload="metadata" poster="assets/research/geoprobe/geoprobe-film-poster.webp?v=3" width="1920" height="1080" aria-label="GeoProbe, narrated research film">
+          <source src="assets/research/geoprobe/geoprobe-film.mp4?v=3" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="assets/research/geoprobe/geoprobe-film.vtt?v=3">
+          <a href="assets/research/geoprobe/geoprobe-film.mp4?v=3">Open the GeoProbe film</a>
+        </video>
+        <figcaption><span>English · CC · 1080p</span><a href="assets/research/geoprobe/geoprobe-film.mp4?v=3" download>Download MP4 ↓</a></figcaption>
+      </figure>
+      <details class="gp-transcript">
+        <summary>Read the film transcript</summary>
+        <ol>
+          <li><time>00:00</time><span>Do these two shapes touch, or do they overlap?</span></li>
+          <li><time>00:05</time><span>Now take away the picture. All you have are coordinates.</span></li>
+          <li><time>00:11</time><span>Could a language model tell the difference?</span></li>
+          <li><time>00:14</time><span>With GeoProbe, we looked inside twenty models to find out.</span></li>
+          <li><time>00:20</time><span>We kept each model fixed.</span></li>
+          <li><time>00:23</time><span>At every layer, we trained a small predictor, called a probe, to read the information stored there.</span></li>
+          <li><time>00:30</time><span>We tested four ideas from geography.</span></li>
+          <li><time>00:32</time><span>How distance affects interaction, how incomes cluster, which state a city belongs to, and how two shapes relate in space.</span></li>
+          <li><time>00:43</time><span>Here, the smallest model in our study came out on top.</span></li>
+          <li><time>00:48</time><span>With coordinates alone, BERT reached 70.6% balanced accuracy.</span></li>
+          <li><time>00:54</time><span>Explore GeoProbe. Choose a model and follow the signal, layer by layer.</span></li>
+        </ol>
+      </details>
+    </section>
+
     <section class="gp-section gp-frame" id="method" aria-labelledby="method-title">
       <div class="gp-heading">
         <p class="gp-kicker">Figure 1 &nbsp; / &nbsp; GeoProbe framework</p>
@@ -265,45 +305,6 @@
       </div>
     </section>
 
-    <section class="gp-section gp-frame gp-film" id="film" aria-labelledby="film-title">
-      <div>
-        <p class="gp-kicker">Research film &nbsp; / &nbsp; 60 seconds</p>
-        <h2 id="film-title">Geography inside the model</h2>
-        <p>Can a language model tell when two shapes overlap? Follow the coordinates through BERT and compare its results with 19 other models.</p>
-        <div class="gp-chapters" aria-label="Film chapters">
-          <button type="button" data-seek="0">00:00 &nbsp; Touch or overlap?</button>
-          <button type="button" data-seek="4.91">00:05 &nbsp; Coordinates as text</button>
-          <button type="button" data-seek="20">00:20 &nbsp; A probe at every layer</button>
-          <button type="button" data-seek="29.51">00:30 &nbsp; Four geographic tasks</button>
-          <button type="button" data-seek="43">00:43 &nbsp; BERT and topology</button>
-          <button type="button" data-seek="53.8">00:54 &nbsp; Explore GeoProbe</button>
-        </div>
-      </div>
-      <figure class="gp-film-frame">
-        <video controls playsinline preload="metadata" poster="assets/research/geoprobe/geoprobe-film-poster.webp?v=3" width="1920" height="1080" aria-label="GeoProbe, narrated research film">
-          <source src="assets/research/geoprobe/geoprobe-film.mp4?v=3" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="assets/research/geoprobe/geoprobe-film.vtt?v=3">
-          <a href="assets/research/geoprobe/geoprobe-film.mp4?v=3">Open the GeoProbe film</a>
-        </video>
-        <figcaption><span>English · CC · 1080p</span><a href="assets/research/geoprobe/geoprobe-film.mp4?v=3" download>Download MP4 ↓</a></figcaption>
-      </figure>
-      <details class="gp-transcript">
-        <summary>Read the film transcript</summary>
-        <ol>
-          <li><time>00:00</time><span>Do these two shapes touch, or do they overlap?</span></li>
-          <li><time>00:05</time><span>Now take away the picture. All you have are coordinates.</span></li>
-          <li><time>00:11</time><span>Could a language model tell the difference?</span></li>
-          <li><time>00:14</time><span>With GeoProbe, we looked inside twenty models to find out.</span></li>
-          <li><time>00:20</time><span>We kept each model fixed.</span></li>
-          <li><time>00:23</time><span>At every layer, we trained a small predictor, called a probe, to read the information stored there.</span></li>
-          <li><time>00:30</time><span>We tested four ideas from geography.</span></li>
-          <li><time>00:32</time><span>How distance affects interaction, how incomes cluster, which state a city belongs to, and how two shapes relate in space.</span></li>
-          <li><time>00:43</time><span>Here, the smallest model in our study came out on top.</span></li>
-          <li><time>00:48</time><span>With coordinates alone, BERT reached 70.6% balanced accuracy.</span></li>
-          <li><time>00:54</time><span>Explore GeoProbe. Choose a model and follow the signal, layer by layer.</span></li>
-        </ol>
-      </details>
-    </section>
     <section class="gp-section gp-concepts" id="concepts" aria-labelledby="concepts-title">
       <div class="gp-frame">
         <div class="gp-section-heading">

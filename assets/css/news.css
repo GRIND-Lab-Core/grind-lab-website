@@ -13,6 +13,11 @@
 .news-section { margin-bottom: var(--section-space); }
 .news-card-date { color: var(--muted); font-size: .86rem; }
 .news-card-img .soundit-cover { object-position: 82% center; }
+.news-card-img.award-logos { display: flex; align-items: center; justify-content: center; gap: 7%; padding-top: 1.2rem; background: white; }
+.award-logos img { width: 32%; height: auto; object-fit: contain; }
+.award-logos img + img { width: 42%; }
+.news-card-img.journal-news { background: linear-gradient(125deg, #e4ece9, #bed7df); }
+.journal-news img { object-fit: contain; object-position: max(50%, 8.6rem) center; padding-block: 5%; filter: drop-shadow(3px 5px 5px #163a5140); }
 .news-card-footer { align-items: baseline; justify-content: space-between; }
 .news-card-footer > div { display: flex; gap: .35rem; flex-wrap: wrap; }
 .news-no-results { grid-column: 1/-1; padding: 2.5rem 1rem; background: var(--surface); text-align: center; }
@@ -22,4 +27,5 @@
   .filter-bar { display: none; }
   .news-mobile-filter { display: block; }
   .news-mobile-filter select, .news-search { font-size: .92rem; }
+  .footer-bottom { padding-inline-end: 3rem; }
 }

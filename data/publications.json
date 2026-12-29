@@ -1,6 +1,14 @@
 [
   {
     "type": "journal",
+    "year": 2027,
+    "title": "Modeling energy infrastructure topology and outage vulnerability using graph neural networks",
+    "authors": "Zhang, X. A., Wu, Q., Zhou, B., & Strager, M.",
+    "venue": "Applied Geography, 198, Article 104267",
+    "url": "https://doi.org/10.1016/j.apgeog.2026.104267"
+  },
+  {
+    "type": "journal",
     "year": 2026,
     "title": "GeoProbe: Layer-wise Probing of Core Geospatial Concepts in Large Language Models",
     "authors": "Zhou, B., Wang, J., Yang, Y., Zou, L., Kang, Y., & Huang, X.",
@@ -47,7 +55,7 @@
     "type": "journal",
     "year": 2026,
     "title": "Measuring the spatial explicitness of GeoAI and geospatial foundation models: A systematic review and future roadmap",
-    "authors": "Zhou, B., Huang, X., Wang, S., Mai, G., Li, D., Wang, Z., Wu, Q., Ning, H., Wang, J., Wu, Q., Jia, Y., Wang, R., Lyu, S., Tang, B., & Huang, Z.",
+    "authors": "Zhou, B., Huang, X., Wang, S., Mai, G., Li, D., Wang, Z., Wu, Q., Ning, H., Wang, J.†, Wu, Q., Jia, Y., Wang, R., Lyu, S., Tang, B., & Huang, Z.",
     "venue": "ISPRS Journal of Photogrammetry and Remote Sensing, 240, 601–622",
     "url": "https://doi.org/10.1016/j.isprsjprs.2026.08.001"
   },
@@ -79,7 +87,7 @@
     "type": "conference",
     "year": 2026,
     "title": "What Makes a City Noisy? A Multi-Source Feature Fusion for Urban Noise Prediction",
-    "authors": "Yang, X., Wang, J., Tan, H., Li, X., Zhou, B., Liang, L., & Kang, Y.",
+    "authors": "Yang, X., Wang, J.†, Tan, H., Li, X., Zhou, B., Liang, L., & Kang, Y.",
     "venue": "ACM SIGSPATIAL 2026 · Application track, short paper (in press)",
     "url": "https://drive.google.com/file/d/1vs-z36gnHGGLEzX-1F4AVw5GTLx9TUh5/view",
     "alternateTitle": "Urban Noise Prediction using Multi-source Geographic Feature Fusion",
@@ -94,7 +102,7 @@
     "type": "conference",
     "year": 2026,
     "title": "SounDiT: Geo-contextual soundscape-to-landscape generation",
-    "authors": "Wang, J., Tan, H., Liao, B., Jiang, A., Fei, T., Huang, Q., Zhou, B., Tu, Z., Ye, S., & Kang, Y.",
+    "authors": "Wang, J.†, Tan, H., Liao, B., Jiang, A., Fei, T., Huang, Q., Zhou, B., Tu, Z., Ye, S., & Kang, Y.",
     "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
     "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_SounDiT_Geo-Contextual_Soundscape-to-Landscape_Generation_CVPR_2026_paper.html",
     "related": [

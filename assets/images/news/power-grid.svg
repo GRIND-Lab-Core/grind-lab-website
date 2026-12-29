@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>Modeling power outage vulnerability across neighboring counties</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#173a57"/>
+      <stop offset=".29" stop-color="#728fa1"/>
+      <stop offset=".52" stop-color="#ffb376"/>
+      <stop offset=".7" stop-color="#ffe3ab"/>
+    </linearGradient>
+    <radialGradient id="dusk">
+      <stop stop-color="#ffde91"/>
+      <stop offset="1" stop-color="#ff9e63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="valley" x2="0" y2="1">
+      <stop stop-color="#275363"/>
+      <stop offset="1" stop-color="#092338"/>
+    </linearGradient>
+    <g id="tower" fill="none" stroke="#102b3d" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke-width="5" d="M-62 335L-22 177 -10 64 -8 29 0 0 8 29 10 64 22 177 62 335M-44 267H44M-33 220H33M-22 177H22"/>
+      <path stroke-width="4" d="M-10 41L-64 65H64L10 41M-14 99L-85 128H85L14 99M-64 65V80M64 65V80M-85 128V145M85 128V145"/>
+      <path stroke-width="3" d="M-8 29L10 65 -13 99 17 128 -22 177 33 220 -44 267 62 335M8 29L-10 65 13 99 -17 128 22 177 -33 220 44 267 -62 335M-10 42V65M10 42V65M-33 220L0 267 33 220M-62 335L-21 282 -44 267M62 335L21 282 44 267M-10 41L-32 65 -39 54 -50 65M10 41L32 65 39 54 50 65M-14 99L-37 128 -50 114 -63 128M14 99L37 128 50 114 63 128"/>
+    </g>
+    <radialGradient id="light">
+      <stop stop-color="#fff9c7"/>
+      <stop offset=".25" stop-color="#ffcd65"/>
+      <stop offset="1" stop-color="#ff9800" stop-opacity="0"/>
+    </radialGradient>
+    <g id="node">
+      <circle r="18" fill="url(#light)"/>
+      <circle r="5" fill="#fff6c6"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H960V540H0Z"/>
+  <circle cx="292" cy="243" r="272" fill="url(#dusk)"/>
+  <circle cx="292" cy="243" r="73" fill="#fff1be"/>
+  <path fill="#ffe6c4" opacity=".36" d="M0 135L123 143 194 162 88 153 0 151ZM170 185L298 191 450 211 302 201ZM543 135L840 62 960 57 834 76ZM0 209L171 217 0 215Z"/>
+  <path fill="#a0817a" d="M0 258L89 222 136 241 160 239 249 282 281 271 327 285 428 246 454 246 571 211 696 275 735 251 865 207 960 170V540H0Z"/>
+  <path fill="#656779" d="M0 239L110 276 140 274 233 314 331 286 381 299 498 265 541 271 582 255 635 268 675 247 754 236 824 206 850 208 960 178V540H0Z"/>
+  <path fill="#39536a" d="M0 308L85 281 133 295 159 289 215 311 289 326 349 320 411 340 517 300 553 310 623 269 657 293 698 282 759 298 885 235 960 230V540H0Z"/>
+  <path fill="url(#valley)" d="M0 329L69 337 143 326 252 355 349 344 421 353 544 328 647 364 732 346 833 309 960 281V540H0Z"/>
+  <g stroke="#112f40" stroke-width="2.3" fill="none">
+    <path d="M-5 251Q42 273 92 266Q138 279 186 255Q283 273 352 208Q478 235 588 119Q783 160 968 5M-5 267Q44 292 105 266Q163 289 238 255Q308 272 424 208Q553 246 716 119Q809 144 968 72"/>
+    <path d="M-5 283Q42 296 69 287Q130 312 178 281Q266 310 340 244Q473 292 567 184Q778 237 968 105M-5 289Q54 308 123 287Q222 312 246 281Q331 308 436 244Q567 295 737 184Q837 219 968 143"/>
+    <path stroke-width="1.7" d="M-5 237Q33 254 96 240Q141 258 212 223Q296 242 388 163Q505 186 652 39Q760 81 913 -3"/>
+  </g>
+  <use href="#tower" transform="translate(96 240) scale(.32)"/>
+  <use href="#tower" transform="translate(212 223) scale(.4)"/>
+  <use href="#tower" transform="translate(388 163) scale(.56)"/>
+  <use href="#tower" transform="translate(652 39)"/>
+  <path fill="#102e43" d="M0 347L91 336 154 355 261 352 309 372 397 347 511 391 606 361 717 363 854 316 960 338V382L655 421 318 397 66 393 0 412Z"/>
+  <g fill="none" stroke="#70bec9" stroke-width="2" opacity=".48">
+    <path d="M0 362L103 356 174 381 241 367 351 372 419 357 581 399 641 382 726 391 779 348 910 350 960 346M0 424L86 409 198 440 293 398 411 413 503 391 545 431 655 421 722 446 874 384 960 410M0 502L92 463 178 511 284 470 376 482 474 454 587 503 716 473 808 503 941 464 960 477"/>
+    <path d="M103 356L86 409 92 463 64 540M174 381L198 440 178 511 190 540M241 367L293 398 284 470 318 540M351 372L411 413 376 482 419 540M419 357L503 391 474 454 491 540M581 399L545 431 587 503 544 540M641 382L655 421 716 473 680 540M726 391L722 446 808 503 864 540M779 348L874 384 941 464 919 540"/>
+  </g>
+  <path fill="none" stroke="#ffa747" stroke-width="3" d="M-5 432L99 390 218 407 364 392 485 422 629 407 733 424 866 365 968 380M99 390L134 480 218 407 302 462 364 392 426 501 485 422 567 465 629 407 748 492 733 424 895 443 866 365M-5 488L134 480 302 462 426 501 567 465 748 492 895 443 970 492"/>
+  <use href="#node" x="99" y="390"/><use href="#node" x="218" y="407"/><use href="#node" x="364" y="392"/>
+  <use href="#node" x="485" y="422"/><use href="#node" x="629" y="407"/><use href="#node" x="733" y="424"/>
+  <use href="#node" x="866" y="365"/><use href="#node" x="134" y="480"/><use href="#node" x="302" y="462"/>
+  <use href="#node" x="426" y="501"/><use href="#node" x="567" y="465"/><use href="#node" x="748" y="492"/>
+  <use href="#node" x="895" y="443"/>
+</svg>
